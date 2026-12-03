@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeurIPS 2026 Paris — Parties, Dinners &amp; Side Events</title>
+<meta name="description" content="Curated list of NeurIPS 2026 Paris cocktail parties, dinners, mixers, apéros, and socials (workshops filtered out).">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --gold: #f59e0b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #1e1b4b 100%);
+    color: #f8fafc;
+    padding: 28px 20px 26px;
+  }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  .hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fbbf24;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 620px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px 14px;
+    min-width: 84px;
+    text-align: center;
+  }
+  .stat-n {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fbbf24;
+    line-height: 1.1;
+  }
+  .stat-l {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  .controls-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 250, 252, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .controls-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .top-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 240px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .chip {
+    border: 1px solid #cbd5e1;
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .chip:hover { border-color: #94a3b8; background: #f8fafc; }
+  .chip.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .chip.bio.active {
+    background: #0f766e;
+    border-color: #0f766e;
+  }
+  .chip.star-chip.active {
+    background: #d97706;
+    border-color: #d97706;
+  }
+
+  /* Main */
+  main {
+    padding: 18px 20px 48px;
+  }
+  .info-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .info-strip strong { color: var(--ink); }
+
+  .day-section {
+    margin-bottom: 26px;
+  }
+  .day-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 6px;
+    margin: 0 0 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .day-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .day-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Cards */
+  .event-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    gap: 12px 16px;
+    align-items: start;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  .card.starred {
+    border-color: #f59e0b;
+    background: #fffdf7;
+  }
+  .card-time {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .card-loc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+  }
+  .card-hosts {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 3px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-hub { background: #e0e7ff; color: #3730a3; }
+  .b-standalone { background: #fef3c7; color: #92400e; }
+  .b-official { background: #e2e8f0; color: #334155; }
+  .b-waitlist { background: #ffe4e6; color: #be123c; }
+  .b-near { background: #ffedd5; color: #c2410c; }
+  .b-bio { background: #d1fae5; color: #065f46; }
+
+  /* Actions */
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 155px;
+  }
+  .action-top {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .btn-rsvp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .btn-rsvp:hover {
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .btn-star {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: #94a3b8;
+    transition: all 0.12s;
+  }
+  .btn-star:hover { border-color: #f59e0b; color: #f59e0b; }
+  .btn-star.active {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #d97706;
+  }
+  .sub-links {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .sub-links a { color: var(--muted); }
+  .sub-links a:hover { color: var(--accent); }
+
+  /* Trackers footer */
+  .trackers {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 24px;
+  }
+  .trackers h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 16px;
+    font-size: 13px;
+  }
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius);
+  }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 16px 20px 32px;
+  }
+
+  @media (max-width: 720px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .card-actions {
+      align-items: flex-start;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 4px;
+      border-top: 1px solid var(--surface-subtle);
+    }
+    .sub-links { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="kicker">NeurIPS 2026 Satellite · Paris, France</span>
+      <h1>Parties, Dinners &amp; Side Events</h1>
+      <p class="hero-sub">All registration-based cocktail parties, dinners, mixers, apéros, and socials around NeurIPS Paris — workshops filtered out. Updated <span id="updatedDate">Dec 3, 2026</span> (CET).</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n" id="statTotal">—</div><div class="stat-l">Events</div></div>
+      <div class="stat"><div class="stat-n" id="statThu">—</div><div class="stat-l">Thu Dec 10</div></div>
+      <div class="stat"><div class="stat-n" id="statStandalone">—</div><div class="stat-l">Not on Hub</div></div>
+      <div class="stat"><div class="stat-n" id="statStarred">0</div><div class="stat-l">Starred</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="wrap controls-grid">
+    <div class="top-row">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search host, venue, topic (e.g. Mistral, Bio, Modal, 17e)..." autocomplete="off">
+      </div>
+      <div class="chip-row" id="dayChips">
+        <button class="chip active" data-day="all">All Days</button>
+        <button class="chip" data-day="2026-12-08">Tue 8</button>
+        <button class="chip" data-day="2026-12-09">Wed 9</button>
+        <button class="chip" data-day="2026-12-10">Thu 10</button>
+        <button class="chip" data-day="2026-12-11">Fri 11</button>
+        <button class="chip" data-day="all-week">All Week</button>
+      </div>
+    </div>
+    <div class="chip-row" id="filterChips">
+      <button class="chip active" data-filter="all">All Types</button>
+      <button class="chip bio" data-filter="bio-science">Bio &amp; AI for Science</button>
+      <button class="chip" data-filter="party">Parties &amp; Mixers</button>
+      <button class="chip" data-filter="dinner">Dinners</button>
+      <button class="chip" data-filter="standalone">Not on Luma Hub</button>
+      <button class="chip" data-filter="official">Official / Palais</button>
+      <button class="chip star-chip" data-filter="starred">★ My Shortlist</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="info-strip">
+    <div><strong>Main Venue:</strong> Palais des Congrès de Paris (Porte Maillot, Métro 1 / RER C &amp; E)</div>
+    <div><strong>Tip:</strong> Tap ★ on any event to build your personal Paris shortlist (saved in your browser).</div>
+  </div>
+
+  <div id="eventsContainer"></div>
+
+  <section class="trackers">
+    <h3>Source Trackers &amp; Official Links</h3>
+    <div class="tracker-grid" id="trackersGrid"></div>
+  </section>
+</main>
+
+<footer>
+  Curated for NeurIPS 2026 Paris (Dec 8–13, 2026) · Workshops excluded · Always check each host's page for approval &amp; room details.
+</footer>
+
+<script>
+const STORAGE_KEY = 'neurips_paris_2026_stars_v1';
+let DATA = null;
+let state = {
+  day: 'all',
+  filter: 'all',
+  query: '',
+  stars: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'))
+};
+
+function saveStars() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.stars]));
+  document.getElementById('statStarred').textContent = state.stars.size;
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function badgesHtml(ev) {
+  const out = [];
+  if (ev.source === 'hub') out.push('<span class="badge b-hub">On Luma Hub</span>');
+  else if (ev.source === 'standalone') out.push('<span class="badge b-standalone">Standalone</span>');
+  else if (ev.source === 'official') out.push('<span class="badge b-official">Official</span>');
+
+  if (ev.status === 'waitlist') out.push('<span class="badge b-waitlist">Waiting List</span>');
+  else if (ev.status === 'near-capacity') out.push('<span class="badge b-near">Near Capacity</span>');
+
+  if ((ev.categories || []).includes('bio-science')) {
+    out.push('<span class="badge b-bio">Bio / AI4Science</span>');
+  }
+  return out.join('');
+}
+
+function matches(ev) {
+  if (state.day !== 'all' && ev.day !== state.day) return false;
+  if (state.filter === 'starred' && !state.stars.has(ev.id)) return false;
+  if (state.filter === 'standalone' && ev.source !== 'standalone') return false;
+  if (['bio-science', 'party', 'dinner', 'official'].includes(state.filter)) {
+    if (!(ev.categories || []).includes(state.filter)) return false;
+  }
+  if (state.query) {
+    const hay = `${ev.title} ${ev.hosts} ${ev.description} ${ev.location} ${ev.dayLabel}`.toLowerCase();
+    if (!hay.includes(state.query)) return false;
+  }
+  return true;
+}
+
+function render() {
+  if (!DATA) return;
+  const filtered = DATA.events.filter(matches);
+  const container = document.getElementById('eventsContainer');
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">No events match your current filters. Try clearing search or switching tabs.</div>';
+    return;
+  }
+
+  const groups = new Map();
+  for (const ev of filtered) {
+    if (!groups.has(ev.day)) groups.set(ev.day, { label: ev.dayLabel, items: [] });
+    groups.get(ev.day).items.push(ev);
+  }
+
+  const html = [];
+  for (const [, group] of groups) {
+    html.push(`<section class="day-section">`);
+    html.push(`<div class="day-heading"><h2>${escapeHtml(group.label)}</h2><span class="day-count">${group.items.length} event${group.items.length === 1 ? '' : 's'}</span></div>`);
+    html.push(`<div class="event-list">`);
+    for (const ev of group.items) {
+      const starred = state.stars.has(ev.id);
+      html.push(`
+        <article class="card ${starred ? 'starred' : ''}">
+          <div>
+            <div class="card-time">${escapeHtml(ev.time)} CET</div>
+            <div class="card-loc">${escapeHtml(ev.location)}</div>
+          </div>
+          <div>
+            <div class="card-title-row">
+              <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+              ${badgesHtml(ev)}
+            </div>
+            <div class="card-hosts">${escapeHtml(ev.hosts)}</div>
+            <p class="card-desc">${escapeHtml(ev.description)}</p>
+          </div>
+          <div class="card-actions">
+            <div class="action-top">
+              <a class="btn-rsvp" href="${escapeHtml(ev.rsvpUrl)}" target="_blank" rel="noopener">RSVP / Details ↗</a>
+              <button class="btn-star ${starred ? 'active' : ''}" data-star="${escapeHtml(ev.id)}" title="${starred ? 'Remove from shortlist' : 'Add to shortlist'}" aria-label="Star event">${starred ? '★' : '☆'}</button>
+            </div>
+            <div class="sub-links">
+              <a href="${escapeHtml(ev.rsvpUrl)}" target="_blank" rel="noopener">${escapeHtml(ev.rsvpLabel)}</a>
+              ${ev.xUrl ? `<a href="${escapeHtml(ev.xUrl)}" target="_blank" rel="noopener">X post ↗</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `);
+    }
+    html.push(`</div></section>`);
+  }
+  container.innerHTML = html.join('');
+}
+
+async function init() {
+  const res = await fetch('./events.json', { cache: 'no-store' });
+  DATA = await res.json();
+
+  document.getElementById('updatedDate').textContent = DATA.lastUpdated;
+  document.getElementById('statTotal').textContent = DATA.events.length;
+  document.getElementById('statThu').textContent = DATA.events.filter(e => e.day === '2026-12-10').length;
+  document.getElementById('statStandalone').textContent = DATA.events.filter(e => e.source === 'standalone').length;
+  document.getElementById('statStarred').textContent = state.stars.size;
+
+  const trackersGrid = document.getElementById('trackersGrid');
+  trackersGrid.innerHTML = (DATA.trackers || []).map(t =>
+    `<div><strong>${escapeHtml(t.name)}:</strong> <a href="${escapeHtml(t.url)}" target="_blank" rel="noopener">${escapeHtml(t.label)}</a></div>`
+  ).join('');
+
+  render();
+}
+
+document.getElementById('dayChips').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-day]');
+  if (!btn) return;
+  state.day = btn.dataset.day;
+  document.querySelectorAll('#dayChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+  render();
+});
+
+document.getElementById('filterChips').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-filter]');
+  if (!btn) return;
+  state.filter = btn.dataset.filter;
+  document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+document.getElementById('eventsContainer').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-star]');
+  if (!btn) return;
+  const id = btn.dataset.star;
+  if (state.stars.has(id)) state.stars.delete(id);
+  else state.stars.add(id);
+  saveStars();
+  render();
+});
+
+init();
+</script>
+</body>
+</html>
